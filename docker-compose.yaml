@@ -13,5 +13,19 @@ services:
             interval: 5s
             timeout: 3s
             retries: 10
+
+    php:
+        restart: unless-stopped
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        volumes:
+            -   .:/var/www/html
+        depends_on:
+            db:
+                condition: service_healthy
 volumes:
     pgdata:
+
+
+
